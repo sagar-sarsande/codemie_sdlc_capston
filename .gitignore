@@ -32,6 +32,7 @@ htmlcov/
 .coverage
 test-results/
 playwright-report/
+docs/sdlc/*/evidence/raw/
 
 # Local databases
 *.db
