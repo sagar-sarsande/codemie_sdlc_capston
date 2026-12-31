@@ -47,6 +47,9 @@ test.describe('Add a new task to the TODO list', () => {
 
     // Then the list shows "Task A", "Task B" in that order
     await expect(page.getByTestId('task-name')).toHaveText(['Task A', 'Task B']);
+
+    // And the input box is empty
+    await expect(page.getByTestId('task-input')).toHaveValue('');
   });
 
   test('Input box clears after successful add task', { tag: '@AC1.3' }, async ({ page }) => {
@@ -94,6 +97,8 @@ test.describe('Add a new task to the TODO list', () => {
         await expect(page.getByTestId('task-input')).toHaveValue(value);
 
         // And no message is shown
+        // A native validation bubble is not visible to the checks below.
+        await expect(page.getByTestId('task-input')).not.toHaveAttribute('required');
         expect(dialogs).toEqual([]);
         await expect(page.getByRole('alert')).toHaveCount(0);
         await expect(page.getByRole('dialog')).toHaveCount(0);

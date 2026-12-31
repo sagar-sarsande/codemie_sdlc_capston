@@ -6,8 +6,16 @@ Feature: Delete an existing task from the TODO list
   @smoke @AC2.1
   Scenario: Clicking Delete removes correct task
     Given the list contains "Task A", "Task B", "Task C"
+    And the Delete button of the second task is named "Delete Task B"
     When the user clicks "Delete" next to the second task
     Then the list shows "Task A", "Task C" in that order
+
+  @AC2.1
+  Scenario: Deleting twice in a row removes the chosen items
+    Given the list contains "Task A", "Task B", "Task C"
+    When the user clicks "Delete" next to the first task
+    And the user clicks "Delete" next to the second task
+    Then the list shows "Task B"
 
   @AC2.1
   Scenario: Deleting a duplicate removes only the chosen item

@@ -28,12 +28,37 @@ test.describe('Delete an existing task from the TODO list', () => {
       await givenListContains(page, ['Task A', 'Task B', 'Task C']);
     });
 
+    await test.step('And the Delete button of the second task is named "Delete Task B"', async () => {
+      await expect(
+        page.getByTestId('task-item').nth(1).getByTestId('delete-task-button'),
+      ).toHaveAccessibleName('Delete Task B');
+    });
+
     await test.step('When the user clicks "Delete" next to the second task', async () => {
       await clickDelete(page, 1);
     });
 
     await test.step('Then the list shows "Task A", "Task C" in that order', async () => {
       await expect(page.getByTestId('task-name')).toHaveText(['Task A', 'Task C']);
+    });
+  });
+
+  test('Deleting twice in a row removes the chosen items', { tag: '@AC2.1' }, async ({ page }) => {
+    await test.step('Given the list contains "Task A", "Task B", "Task C"', async () => {
+      await givenListContains(page, ['Task A', 'Task B', 'Task C']);
+    });
+
+    await test.step('When the user clicks "Delete" next to the first task', async () => {
+      await clickDelete(page, 0);
+      await expect(page.getByTestId('task-name')).toHaveText(['Task B', 'Task C']);
+    });
+
+    await test.step('And the user clicks "Delete" next to the second task', async () => {
+      await clickDelete(page, 1);
+    });
+
+    await test.step('Then the list shows "Task B"', async () => {
+      await expect(page.getByTestId('task-name')).toHaveText(['Task B']);
     });
   });
 

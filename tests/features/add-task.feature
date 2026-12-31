@@ -14,6 +14,7 @@ Feature: Add a new task to the TODO list
     Given the list contains "Task A"
     When the user types "Task B" and presses Enter
     Then the list shows "Task A", "Task B" in that order
+    And the input box is empty
 
   @AC1.3
   Scenario: Input box clears after successful add task
