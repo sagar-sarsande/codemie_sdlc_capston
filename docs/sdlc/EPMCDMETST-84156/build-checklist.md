@@ -74,7 +74,7 @@ AC1.5 and AC1.6 have no scenario in the design; add one for each in the test pha
 
 ## Run command
 
-`npx http-server -p 8080 frontend/`
+`npx http-server -a 127.0.0.1 -p 8080 frontend/` (`-a` added in code review, so the app is reachable from this machine only)
 
 ## Environment variable names
 

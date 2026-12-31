@@ -5,8 +5,12 @@ export default defineConfig({
   forbidOnly: true,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
+  // With BASE_URL set, the tests use an app that someone else serves.
+  webServer: process.env.BASE_URL
+    ? undefined
+    : { command: 'npm start', url: 'http://127.0.0.1:8080', reuseExistingServer: true },
   use: {
-    baseURL: process.env.BASE_URL || 'http://localhost:8080',
+    baseURL: process.env.BASE_URL || 'http://127.0.0.1:8080',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
