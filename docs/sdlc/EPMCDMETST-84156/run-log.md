@@ -8,3 +8,4 @@
 - 2026-12-31 test: scenarios and app start approved. 14 passed, 0 failed. PII scan FAIL on git-ignored `playwright-report/` (false positive, see `evidence/pii-scan-test.txt`); test commit held for human decision.
 - 2026-12-31 test: approved; human accepted the false positive and asked to publish to Jira and Confluence.
 - 2026-12-31 publish: Jira comment posted (id 16262777). Confluence test report page not created: blocked by the auto mode classifier (class: Permission, no retry).
+- 2026-12-31 publish: on the human's explicit instruction, Confluence test report page created (page ID 3055288986) under design page 3055288764.
