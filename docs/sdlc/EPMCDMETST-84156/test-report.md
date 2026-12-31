@@ -2,13 +2,14 @@
 
 - Design page: "TODO App - Design and Implementation Plan" (page ID 3055288764)
 - Date: 2026-12-31
-- Result: 14 passed, 0 failed, 0 skipped (first run, no retries)
+- Result: 15 passed, 0 failed, 0 skipped (after the code review fixes, no retries)
+- Test phase result before the review: 14 passed, 0 failed
 - Unit tests: none (human decision: Playwright only)
 
 ## Environment
 
 - Windows 11, Node.js 26.15.0, Playwright 1.66.1, headless Chromium 161
-- App served from source with `npx http-server -p 8080 frontend/`, stopped after the run
+- App served from source with `npm start` on 127.0.0.1:8080, started and stopped by Playwright
 - Command: `npx playwright test`
 
 ## Requirement-to-test mapping
@@ -29,6 +30,7 @@ The scenario name is also the test name. Specs are in `tests/e2e/`, scenarios in
 | UI contract | Markup in a task name is shown as plain text | add-task | Passed |
 | Design | Tasks are cleared on page refresh | add-task | Passed |
 | AC2.1 | Clicking Delete removes correct task (`@smoke`) | delete-task | Passed |
+| AC2.1 | Deleting twice in a row removes the chosen items | delete-task | Passed |
 | AC2.1 | Deleting a duplicate removes only the chosen item | delete-task | Passed |
 | AC2.1 | Deleting the only task leaves a usable empty list | delete-task | Passed |
 
