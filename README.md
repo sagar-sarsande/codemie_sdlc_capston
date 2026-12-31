@@ -8,25 +8,29 @@ You can add and delete tasks. It is a static HTML and JavaScript page with no ba
 
 - Git, including Git Bash on Windows
 - Node.js
-- For the pipeline only: Claude Code, the CodeMie CLI and `uv` (runs the Atlassian MCP server)
+- For the pipeline only: Claude Code, the CodeMie CLI, `uv` (runs the Atlassian MCP server) and
+  `gitleaks` on `PATH` (the scan fails without it)
 
 ## Run the app
 
 ```bash
 npm install
-npx http-server -p 8080 frontend/
+npm start
 ```
 
-Open port 8080 on localhost in a browser.
+Open `http://127.0.0.1:8080` in a browser. The server accepts connections from this machine only.
 
 ## Test
 
-The end-to-end tests are Playwright tests. They are added under `tests/` in the test phase.
+The Playwright tests are in `tests/e2e/`, with Gherkin scenarios in `tests/features/`.
 
 ```bash
 npx playwright install chromium
-npx playwright test
+npm test
 ```
+
+The tests start the app themselves, or reuse one already running on port 8080. With `BASE_URL`
+set, they use that address and start nothing.
 
 ## Configuration
 
@@ -58,10 +62,13 @@ Optional phases: `sdlc-build`, `sdlc-deploy` and `sdlc-docs`.
 ## Project layout
 
 ```
-.claude/        Pipeline skills, subagents and permission settings
-docs/sdlc/      Pipeline state, checklist, contract and evidence
-frontend/       The application: index.html and index.js
-scripts/sdlc/   PII scan and session start scripts
+.claude/              Pipeline skills, subagents and permission settings
+docs/sdlc/            Pipeline state, checklist, contract and evidence
+frontend/             The application: index.html and index.js
+scripts/sdlc/         PII scan and session start scripts
+tests/                Gherkin features and Playwright specs
+package.json          Start and test commands, dev dependencies
+playwright.config.ts  Test configuration
 ```
 
 ## Known limits
