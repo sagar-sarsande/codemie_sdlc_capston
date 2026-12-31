@@ -81,9 +81,9 @@ AC1.5 and AC1.6 have no scenario in the design; add one for each in the test pha
 - The app needs none.
 - `BASE_URL`: optional, tests only, defaults to the local app on port 8080.
 
-## Open questions
+## Resolved questions (human decisions, 2026-12-31)
 
-1. Test location: the design says `tests/todo.spec.ts`; the pipeline uses `tests/features/` and `tests/e2e/`. Proposed: the pipeline layout, run with `npx playwright test`.
-2. Setup files (`.claude/`, `scripts/`, `.gitignore` and others) are uncommitted, and the dev phase needs a clean tree. Proposed: commit them separately on the run branch.
-3. `README.md` has an uncommitted UTF-16 change. Proposed: keep its content and convert it to UTF-8 in the dev phase.
-4. No unit test tool is specified. Proposed: Playwright tests only.
+1. Test location: pipeline layout (`tests/features/`, `tests/e2e/`), run with `npx playwright test`. Replaces the design's `tests/todo.spec.ts`.
+2. Setup files are checked for secrets and committed on the run branch.
+3. `README.md` keeps its content and is saved as UTF-8.
+4. Tests: Playwright only, no unit tests.
