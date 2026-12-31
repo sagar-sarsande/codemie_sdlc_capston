@@ -1,0 +1,14 @@
+2026-12-31 test: bash scripts/sdlc/pii_scan.sh tests/ docs/ test-results/ playwright-report/
+[PII:card] (file:line only)
+playwright-report/index.html:10
+PII/secret scan: FAIL
+exit=1
+
+Review of the hit: the matched value is JavaScript's Number.MAX_SAFE_INTEGER (a 16-digit
+constant, not quoted here so that this note passes the scan), also present in Playwright's
+htmlReport/report.js. playwright-report/ is git-ignored. No screenshots or traces were produced.
+Accepted as a false positive by the human on 2026-12-31.
+
+2026-12-31 test: same script on all files Git would commit
+PII/secret scan: PASS
+exit=0
