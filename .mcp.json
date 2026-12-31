@@ -12,6 +12,14 @@
         "CONFLUENCE_USERNAME": "${CONFLUENCE_USERNAME}",
         "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}"
       }
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GH_TOKEN}",
+        "X-MCP-Tools": "create_pull_request,list_pull_requests,pull_request_read"
+      }
     }
   }
 }
