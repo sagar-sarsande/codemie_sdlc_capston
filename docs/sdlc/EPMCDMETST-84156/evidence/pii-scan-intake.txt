@@ -1,3 +1,0 @@
-2026-12-31 intake: bash scripts/sdlc/pii_scan.sh docs/
-PII/secret scan: PASS
-exit=0

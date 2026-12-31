@@ -1,2 +1,0 @@
-2026-12-31 pr: bash scripts/sdlc/pii_scan.sh on all files Git would commit (gitleaks on PATH)
-PII/secret scan: PASS

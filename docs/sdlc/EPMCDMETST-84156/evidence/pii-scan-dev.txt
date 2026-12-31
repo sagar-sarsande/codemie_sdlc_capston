@@ -1,3 +1,0 @@
-2026-12-31 dev: node --check frontend/index.js passed
-2026-12-31 dev: bash scripts/sdlc/pii_scan.sh on all files Git would commit
-PII/secret scan: PASS

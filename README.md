@@ -4,6 +4,22 @@ A todo application built through an AI-driven SDLC pipeline using Claude Code an
 
 You can add and delete tasks. It is a static HTML and JavaScript page with no backend or database.
 
+## Data flow
+
+The app runs entirely in the browser. Nothing is sent to a server or saved.
+
+```mermaid
+flowchart LR
+    U([User]) -->|types a name, clicks Add Task or presses Enter| F[Form submit]
+    F --> T{Empty after trim?}
+    T -->|yes| N[Nothing happens]
+    T -->|no| A[(tasks array in memory)]
+    A --> R["render()"]
+    R --> L[Task list on the page]
+    L -->|clicks Delete| D[Remove by position]
+    D --> A
+```
+
 ## Prerequisites
 
 - Git, including Git Bash on Windows
@@ -58,6 +74,67 @@ Confluence design page ID. Each phase stops for human approval before the next o
 | Pull request | `sdlc-pr` | Draft pull request |
 
 Optional phases: `sdlc-build`, `sdlc-deploy` and `sdlc-docs`.
+
+### Pipeline data flow
+
+```mermaid
+flowchart TD
+    C[Confluence design page] --> I[Intake]
+    I -->|build-checklist.md| D[Development]
+    D -->|api-contract.md, frontend/| T[Test]
+    T -->|tests/, test-report.md| R[Review]
+    R -->|review-findings.md, fixes| P[Pull request]
+    P --> G[GitHub draft PR]
+    I & D & T & R & P -.-> S[state.json, error-report.md, security-scan-report.md]
+```
+
+A human approval gate follows every phase.
+
+### Agent and subagent flow
+
+Skills (`.claude/skills/`) run in the main session, which talks to the human and commits.
+Subagents (`.claude/agents/`) do one delegated job each and cannot ask questions or start other
+subagents. Run `/agents` in Claude Code to list them.
+
+```mermaid
+flowchart TD
+    H([Human]) <--> M[Main session: sdlc-orchestrator skill]
+    M --> I[sdlc-intake] --> RS[[sdlc-researcher]]
+    M --> D[sdlc-dev]
+    D --> FE[[sdlc-frontend-dev]]
+    D --> BE[[sdlc-backend-dev]]
+    D --> DB[[sdlc-db-dev]]
+    M --> T[sdlc-test] --> TS[["sdlc-tester, one per feature file"]]
+    M --> R[sdlc-review] --> RV[["sdlc-reviewer x3: security, quality, tests"]]
+    M --> P[sdlc-pr]
+    M --> DC[sdlc-docs] --> DW[["sdlc-doc-writer, one per document"]]
+    H -.->|asks for status| ST[[sdlc-status]]
+```
+
+| Subagent | Phase | Runs in parallel with | Used for `EPMCDMETST-84156` |
+|---|---|---|---|
+| `sdlc-researcher` | Intake | The main session reading the design page | Yes |
+| `sdlc-frontend-dev` | Development | Backend and database subagents | Yes |
+| `sdlc-backend-dev` | Development | Frontend and database subagents | No: the app has no backend |
+| `sdlc-db-dev` | Development | Frontend and backend subagents | No: the app has no database |
+| `sdlc-tester` | Test | Other testers | Yes, two |
+| `sdlc-reviewer` | Review | Other reviewers | Yes, three |
+| `sdlc-doc-writer` | Docs (optional) | Other doc writers | No: phase not run |
+| `sdlc-status` | Any time | Read-only, on request | Added after the run |
+
+## Status and tracking
+
+Ask `use the sdlc-status agent` to see which stages are approved, in review or pending. Each run
+keeps these files in `docs/sdlc/<EVIDENCE_ID>/`:
+
+| File | Content |
+|---|---|
+| `state.json` | Status, timestamps, approval and error IDs for each stage |
+| `error-report.md` | Every error, its class, the action taken and its status |
+| `security-scan-report.md` | Every secret and personal-data scan |
+| `run-log.md` | Dated history of the run |
+| `test-report.md` | Test totals and coverage |
+| `evidence/` | Intake decisions, review findings, PR text and run summary |
 
 ## Project layout
 

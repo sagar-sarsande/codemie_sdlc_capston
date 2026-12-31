@@ -1,7 +1,0 @@
-2026-12-31 gitleaks 8.30.1, installed with winget on the human's request.
-
-gitleaks detect --redact (commit history): 11 commits scanned, no leaks found, exit 0.
-gitleaks stdin --redact (current contents of all 47 tracked files): no leaks found, exit 0.
-scripts/sdlc/pii_scan.sh with gitleaks on PATH (files Git would commit): PASS.
-
-Scans made earlier in this run did not include a dedicated secret scanner.
