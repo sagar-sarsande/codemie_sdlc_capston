@@ -48,8 +48,9 @@ Decision : Approve push and draft PR / Request changes / Abort ?
 Wait for approval.
 
 ### 3. Push
-Run `git push -u origin feature/<EVIDENCE_ID>-<slug>`. The deny rules block force pushes and
-pushes to main. The push asks for approval. Never push to main, and never force-push.
+Run `git push -u origin feature/<EVIDENCE_ID>-<slug>`. The deny rules block the common forms
+of force push and push to main, but they are pattern matches, not a guarantee. The push asks
+for approval. Never push to main, and never force-push.
 
 ### 4. Create the DRAFT PR
 1. Check first whether a PR for this branch already exists (`gh pr list --head <branch>`).
