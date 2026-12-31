@@ -21,20 +21,22 @@ Optional, only if the user asks after the draft PR: `sdlc-build`, `sdlc-deploy`,
 - [ ] Git identity is the bot identity from `sdlc-common`.
 - [ ] `.claude/settings.json` denies reading `.env` and denies `gh pr merge`.
 - [ ] Current branch is not main/default.
-- [ ] Create `docs/sdlc/<EVIDENCE_ID>/state.json` and `docs/sdlc/<EVIDENCE_ID>/run-log.md` if missing.
+- [ ] Create `state.json`, `run-log.md`, `error-report.md` and `security-scan-report.md` in
+  `docs/sdlc/<EVIDENCE_ID>/` if missing (formats: `sdlc-common` section 2).
 Show the checklist and ask: "Preflight OK. Start with intake?" (gate).
 
 ## Run phases
-For each phase: set state `pending`, run the phase skill fully, show its gate, and on
-approval set `approved`, log it, and continue. "Request changes" loops inside the phase.
-"Abort" stops.
+For each phase: set its status `in_progress`, run the phase skill fully, set `in_review`,
+show its gate, and on approval set `approved`, log it, and continue. "Request changes" sets
+`in_progress` and loops inside the phase. "Abort" sets `failed` and stops.
 
 ## Resume
-Resume the phase that is `pending`. Never re-run an approved phase unless asked.
+Resume the first required phase that is not `approved`. Never re-run an approved phase unless
+asked. To only report status, use the `sdlc-status` subagent.
 
 ## Finish
-After the draft PR gate is approved, write `docs/sdlc/<EVIDENCE_ID>/run-summary.md` (phases, test totals,
-draft PR number, design page ID, open risks). Run the PII scan. Remind the human that the
+After the draft PR gate is approved, make sure `docs/sdlc/<EVIDENCE_ID>/evidence/run-summary.md` exists (phases,
+test totals, draft PR number, design page ID, open risks). Run the PII scan. Remind the human that the
 PR is a draft and that merging is their decision.
 
 ## Rules

@@ -15,3 +15,18 @@ Goal: no credentials or secrets in any file, commit, PR, or log.
    `bash scripts/sdlc/pii_scan.sh`. It checks for secrets and tracked `.env` files. FAIL blocks the step.
 6. **Test data** is synthetic. Never use production data.
 7. **Subagents** never receive secret values.
+
+## 2. Tracking files (all phases)
+
+Keep these three files in `docs/sdlc/<EVIDENCE_ID>/`. Only the main thread writes them.
+
+1. **`state.json`**: `evidence_id`, `currentStage`, `updatedAt`, and `stages.<name>` with
+   `status`, `startedAt`, `completedAt`, `approval` (`decision`, `by`, `at`) and `errors`
+   (`id`, `class`, `status`). Status is `pending`, `in_progress`, `in_review` (waiting at a
+   gate), `approved`, `failed` or `skipped`. Timestamps are real UTC times; never invent one.
+   Set `approved` only after the human says so.
+2. **`error-report.md`**: one row for every error in any phase, with ID, date, stage, class,
+   error, action and status. Never delete a row. Update the summary counts.
+3. **`security-scan-report.md`**: one row for every scan (date, stage, scope, gitleaks run,
+   result) plus a note for any finding. Locations only, never matched values. Do not create
+   separate scan `.txt` files.

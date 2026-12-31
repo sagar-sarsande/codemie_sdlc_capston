@@ -79,7 +79,7 @@ Ask for approval first: starting services always needs it.
 ### 6. Safety and commit
 1. Run `bash scripts/sdlc/pii_scan.sh tests/ docs/ test-results/ playwright-report/`.
    Screenshots and traces can reveal data, so the scan covers them. FAIL blocks the commit.
-   after the scan, save the output to docs/sdlc/<EVIDENCE_ID>/evidence/pii-scan-<phase>.txt
+   Record the result in `docs/sdlc/<EVIDENCE_ID>/security-scan-report.md`.
 2. Confirm `test-results/`, `playwright-report/` and `.env` are git-ignored and not staged.
 3. Stage specific paths only and commit:
    - `test(e2e): <KEY> add gherkin features and automated tests. Add that raw/ content is never staged.`

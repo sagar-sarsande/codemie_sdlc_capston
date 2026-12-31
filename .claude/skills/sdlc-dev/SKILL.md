@@ -9,7 +9,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Task
 First load and follow `sdlc-common`.
 
 ## Preconditions (STOP if any fails)
-1. `docs/sdlc/<EVIDENCE_ID>/state.json` exists and the `intake` phase is `approved`.
+1. `docs/sdlc/<EVIDENCE_ID>/state.json` exists and `stages.intake.status` is `approved`.
    Read EVIDENCE_ID from there. Never build it from free text.
 2. `docs/sdlc/<EVIDENCE_ID>/build-checklist.md` exists and has the run command and env var names.
 3. The current branch is `feature/<EVIDENCE_ID>-<slug>`, not main or the default branch.
@@ -65,9 +65,8 @@ Transient, Permission, or Other.
    test command, project layout, and known limits.
 
 ### 5. Safety and commit
-1. Run `bash scripts/sdlc/pii_scan.sh`. Save the output to
-   `docs/sdlc/<EVIDENCE_ID>/evidence/pii-scan-dev.txt` with the date and PASS or FAIL.
-   FAIL blocks the commit.
+1. Run `bash scripts/sdlc/pii_scan.sh`. Record the result in
+   `docs/sdlc/<EVIDENCE_ID>/security-scan-report.md`. FAIL blocks the commit.
 2. Confirm `.env` and `docs/sdlc/*/evidence/raw/` are not staged.
 3. Stage specific paths only and make small commits, for example:
    - `feat(api): <KEY> add task endpoints`
@@ -84,7 +83,7 @@ Commits  : <list>
 Diff     : <git diff --stat summary>
 How to run: <run command, env var names only>
 Tests    : unit <n passed / n failed>
-PII scan : PASS | FAIL (evidence/pii-scan-dev.txt)
+PII scan : PASS | FAIL (security-scan-report.md)
 Risks    : <known gaps, assumptions>
 Decision : Approve / Request changes / Abort ?
 ```

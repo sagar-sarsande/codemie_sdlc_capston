@@ -12,8 +12,7 @@ First load and follow `sdlc-common`. Requires approved `dev`, `test` and `review
 ## Preconditions (STOP if any fails)
 1. The working tree is clean. Nothing from this run is left unstaged.
 2. The current branch is `feature/<EVIDENCE_ID>-<slug>`, not main or the default branch.
-3. `bash scripts/sdlc/pii_scan.sh` PASSES. Save the output to
-   `evidence/pii-scan-pr.txt`.
+3. `bash scripts/sdlc/pii_scan.sh` PASSES. Record the result in `security-scan-report.md`.
 4. No file in the branch matches `.env*` except `.env.example`.
 5. The evidence files exist: `test-report.md` and `review-findings.md`.
 
@@ -33,7 +32,7 @@ Write `docs/sdlc/<EVIDENCE_ID>/evidence/pr-body.md`:
 - **Never include:** a Confluence URL, the space key, emails, personal names, account IDs,
   tokens, or `.env` values.
 
-Run the PII scan on the file and save the output.
+Run the PII scan on the file and record the result in `security-scan-report.md`.
 
 ### 2. Gate A (before the push)
 ```

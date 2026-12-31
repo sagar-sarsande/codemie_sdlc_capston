@@ -28,13 +28,13 @@ First load and follow `sdlc-common`.
 5. **Scope check.** More than 2 user stories: STOP and ask which 1-2 to keep.
 6. **Create the branch** `feature/<EVIDENCE_ID>-<slug>` (never on main), then create
    `docs/sdlc/<EVIDENCE_ID>/` with `evidence/` and write:
-   - `state.json` with the evidence_id and phase `intake`.
+   - `state.json`, `error-report.md` and `security-scan-report.md` (`sdlc-common` section 2).
    - `build-checklist.md`: stories with acceptance criteria, final technology decisions,
      ordered implementation tasks (database, backend, frontend, tests, with file
      ownership), the Test plan section, the run command, env var names, open questions.
      Record the design page by title and page ID only.
-7. Run `bash scripts/sdlc/pii_scan.sh docs/`. Save the output to
-   `docs/sdlc/<EVIDENCE_ID>/evidence/pii-scan-intake.txt`. Commit
+7. Run `bash scripts/sdlc/pii_scan.sh docs/`. Record the result in
+   `docs/sdlc/<EVIDENCE_ID>/security-scan-report.md`. Commit
    `docs(intake): <KEY> add build checklist`.
 
 ## Gate

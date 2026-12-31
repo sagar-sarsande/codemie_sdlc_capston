@@ -19,7 +19,7 @@ First load and follow `sdlc-common`.
    Each writes a Markdown file under `docs/` (`docs/frd.md`, `docs/architecture.md`,
    `docs/design.md`). Use Mermaid for diagrams. Roles instead of names. No PII, no secrets.
 3. **PII scan:** `bash scripts/sdlc/pii_scan.sh docs/ README.md`. Must PASS.
-   - after the scan, save the output to docs/sdlc/<EVIDENCE_ID>/evidence/pii-scan-<phase>.txt
+   - Record the result in `docs/sdlc/<EVIDENCE_ID>/security-scan-report.md`.
 4. **Gate A (before publishing):** show the files and the intended Confluence page titles
    and space. Wait for approval.
 5. **Publish** via the registered Confluence assistant: update existing pages from Workflow 1

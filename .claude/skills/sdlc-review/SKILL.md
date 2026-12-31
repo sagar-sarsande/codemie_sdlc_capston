@@ -37,8 +37,8 @@ Write `docs/sdlc/<EVIDENCE_ID>/evidence/review-findings.md`:
   record the file and line and the category only.
 - Include the acceptance criteria check from the quality and tests reviewers.
 
-Run the PII scan on this file, save the output to
-`evidence/pii-scan-review.txt`, and commit nothing yet.
+Run the PII scan on this file, record the result in `security-scan-report.md`, and commit
+nothing yet.
 
 ### 4. Gate 1 (findings)
 Show the findings summary. The human approves, edits, or drops items. Only approved items
@@ -50,7 +50,7 @@ are fixed.
 3. Run the unit tests and the end-to-end tests once, to confirm nothing broke.
    - A failing assertion is not retried. Show it at the gate.
    - A Transient infrastructure error (browser launch, port refused) may be retried up to 3 times.
-4. Run the PII scan again and save the output to `evidence/pii-scan-review.txt`.
+4. Run the PII scan again and record the result in `security-scan-report.md`.
 5. Do not push. Pushing happens in `sdlc-pr`.
 
 ## Gate 2 (after fixes)
