@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "evidence_id": "EPMCDMETST-84156",
+  "currentStage": "pr",
+  "updatedAt": "2026-12-31T12:05:40Z",
+  "stages": {
+    "preflight": {
+      "status": "approved",
+      "startedAt": "2026-12-31T09:24:14Z",
+      "completedAt": "2026-12-31T09:28:26Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T09:28:26Z" },
+      "errors": [
+        { "id": "E01", "class": "Other", "status": "closed" },
+        { "id": "E02", "class": "Other", "status": "resolved" },
+        { "id": "E03", "class": "Other", "status": "resolved" },
+        { "id": "E04", "class": "Other", "status": "resolved" }
+      ]
+    },
+    "intake": {
+      "status": "approved",
+      "startedAt": "2026-12-31T09:28:26Z",
+      "completedAt": "2026-12-31T09:45:01Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T09:45:01Z" },
+      "errors": []
+    },
+    "dev": {
+      "status": "approved",
+      "startedAt": "2026-12-31T09:45:01Z",
+      "completedAt": "2026-12-31T10:08:51Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T10:08:51Z" },
+      "errors": []
+    },
+    "test": {
+      "status": "approved",
+      "startedAt": "2026-12-31T10:08:51Z",
+      "completedAt": "2026-12-31T10:25:05Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T10:25:05Z" },
+      "errors": [
+        { "id": "E05", "class": "Other", "status": "accepted" },
+        { "id": "E06", "class": "Permission", "status": "resolved" }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "startedAt": "2026-12-31T10:42:21Z",
+      "completedAt": "2026-12-31T11:39:50Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T11:39:50Z" },
+      "errors": [
+        { "id": "E07", "class": "Permission", "status": "open" }
+      ]
+    },
+    "pr": {
+      "status": "approved",
+      "startedAt": "2026-12-31T11:57:36Z",
+      "completedAt": "2026-12-31T12:05:40Z",
+      "approval": { "decision": "approved", "by": "human", "at": "2026-12-31T12:01:15Z" },
+      "errors": [
+        { "id": "E08", "class": "Permission", "status": "resolved" },
+        { "id": "E09", "class": "Other", "status": "open" },
+        { "id": "E10", "class": "Other", "status": "open" }
+      ]
+    },
+    "build": { "status": "pending", "optional": true, "startedAt": null, "completedAt": null, "approval": null, "errors": [] },
+    "deploy": { "status": "pending", "optional": true, "startedAt": null, "completedAt": null, "approval": null, "errors": [] },
+    "docs": { "status": "pending", "optional": true, "startedAt": null, "completedAt": null, "approval": null, "errors": [] }
+  }
+}
